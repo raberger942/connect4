@@ -42,6 +42,41 @@ public class ConnectFourClient {
                     IO.println(result);
                     break;
                 }
+                int move;
+
+                while (true) {
+
+                    move = Integer.parseInt(
+                        IO.readln("Player 2 (O) - Choose a column (1-7): ")
+                    );
+
+                    move--;
+
+                    if (game.makeMove(move, 2)) {
+                        break;
+                    }
+
+                    IO.println("Invalid Move");
+                }
+
+                out.writeObject(move);
+                out.flush();
+
+                result = game.winCondition();
+
+                if (!result.equals("")) {
+
+                    game.printBoard();
+                    IO.println(result);
+
+                    break;
+                }
+            }
+
+            in.close();
+            out.close();
+            socket.close();
+
            } catch (Exception e) {
 
             e.printStackTrace();
