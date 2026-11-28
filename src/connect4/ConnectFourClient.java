@@ -8,16 +8,13 @@ public class ConnectFourClient {
         try {
 
             String serverIP =
-                IO.readln("Enter Server IP Address: ");
-
+                IO.readln("Enter Server IP Address: "); // creates the connection to the host
             Socket socket =
-                new Socket(serverIP, 12345);
-
+                new Socket(serverIP, 5050);
             IO.println("Connected!");
 
-            ObjectOutputStream out =
-                new ObjectOutputStream(socket.getOutputStream());
-
+            ObjectOutputStream out = 
+                new ObjectOutputStream(socket.getOutputStream()); //objects to read and write for the players
             ObjectInputStream in =
                 new ObjectInputStream(socket.getInputStream());
 
@@ -27,13 +24,12 @@ public class ConnectFourClient {
 
                 IO.println("Waiting for Player 1...");
 
-                int opponentMove =
-                    (Integer) in.readObject();
+                int opponentMove = (Integer) in.readObject();
 
                 game.makeMove(opponentMove, 1);
 
                 game.printBoard();
-                IO.println();
+                IO.println(); // waits for player 1 to make a move then prints the board
 
                 String result = game.winCondition();
 
@@ -44,7 +40,7 @@ public class ConnectFourClient {
                 }
                 int move;
 
-                while (true) {
+                while (true) { // this block forces p2 to make a valid move
 
                     move = Integer.parseInt(
                         IO.readln("Player 2 (O) - Choose a column (1-7): ")
@@ -59,11 +55,10 @@ public class ConnectFourClient {
                     IO.println("Invalid Move");
                 }
 
-                out.writeObject(move);
+                out.writeObject(move); // sends the move to the game
                 out.flush();
 
-                result = game.winCondition();
-
+                result = game.winCondition(); // checks if the game has finished or if it needs to continue
                 if (!result.equals("")) {
 
                     game.printBoard();

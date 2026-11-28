@@ -11,7 +11,7 @@ public class ConnectFour{
         }
     }
 
-    public boolean makeMove(int col, int p) {
+    public boolean makeMove(int col, int p) { //adds the moves to the game, returns false if invalid
         if (col < 0 || col > 6) {
             return false;
         }
@@ -24,7 +24,7 @@ public class ConnectFour{
         return false;
     }
     
-    public void printBoard(){
+    public void printBoard(){ // prints the board for the players to see
         IO.println("1 2 3 4 5 6 7");
         for (int i = 0; i < 6; i++) {
             for (int k = 0; k < 7; k++) {
@@ -45,7 +45,7 @@ public class ConnectFour{
         }
     }
     
-    public String winCondition(){
+    public String winCondition(){ // hosts all of the win conditions and checks for draws, returning null if neither a draw nor win
         //Horizontal win
         full = true;
         for (int i = 0; i < 6; i++) {
@@ -61,7 +61,7 @@ public class ConnectFour{
             }
         }
 
-        // vertical
+        // vertical win
         for (int i = 0; i < 3; i++) {
             for (int k = 0; k < 7; k++) {
                 if (game[i][k] == game[i + 1][k] && game[i][k] == game[i + 2][k] 
@@ -74,7 +74,7 @@ public class ConnectFour{
                 }
             }
         }
-        //diagnol down
+        //diagnol down win
         for (int i = 0; i < 3; i++) {
             for (int k = 0; k < 4; k++) {
                 if (game[i][k] == game[i + 1][k + 1] && game[i][k] == game[i + 2][k + 2] 
@@ -88,7 +88,7 @@ public class ConnectFour{
             }
         }
 
-            //diagnol up
+            //diagnol up win
         for (int i = 5; i >= 3; i--) {
             for (int k = 0; k < 4; k++) {
                 if (game[i][k] == game[i - 1][k + 1] && game[i][k] == game[i - 2][k + 2] 
@@ -101,7 +101,7 @@ public class ConnectFour{
                 }
             }
         }
-            
+        // checks if the board is full
         for (int i = 0; i < 6; i++) {
             for (int k = 0; k < 7; k++) {
                 if (game[i][k] == 0) {
@@ -109,11 +109,11 @@ public class ConnectFour{
                 }
             }
         }
-
         if (full) {
              return "Game Ends in a Draw!";
         }
-
+        
+        //returns null if neither a win or a draw occurs
         return "";
     }
 }
