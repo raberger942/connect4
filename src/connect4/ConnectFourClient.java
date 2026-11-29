@@ -8,9 +8,9 @@ public class ConnectFourClient {
         try {
 
             String serverIP =
-                IO.readln("Enter Server IP Address: "); // creates the connection to the host
+                IO.readln("Enter Server IP Address: "); // gets the IP from p2
             Socket socket =
-                new Socket(serverIP, 5050);
+                new Socket(serverIP, 5050); // sets of the connection to p1
             IO.println("Connected!");
 
             ObjectOutputStream out = 
@@ -24,16 +24,16 @@ public class ConnectFourClient {
 
                 IO.println("Waiting for Player 1...");
 
-                int opponentMove = (Integer) in.readObject();
+                int opponentMove = (Integer) in.readObject(); // gets the move for player 1
 
-                game.makeMove(opponentMove, 1);
+                game.makeMove(opponentMove, 1); // makes the move for player 1
 
                 game.printBoard();
                 IO.println(); // waits for player 1 to make a move then prints the board
 
                 String result = game.winCondition();
 
-                if (!result.equals("")) {
+                if (!result.equals("")) { // continues game if there is no winner
 
                     IO.println(result);
                     break;
@@ -68,7 +68,7 @@ public class ConnectFourClient {
                 }
             }
 
-            in.close();
+            in.close(); // closes all of the objects for the client
             out.close();
             socket.close();
 

@@ -19,10 +19,10 @@ public class ConnectFourServer {
                 w.close();
             }
 
-            Scanner scan = new Scanner(stats); // gets the wins for each user
-            int p1w = Integer.parseInt(scan.nextLine().split("= ")[1]);
-            int p2w = Integer.parseInt(scan.nextLine().split("= ")[1]);
-            int draws = Integer.parseInt(scan.nextLine().split("= ")[1]);
+            Scanner scan = new Scanner(stats); // scanner used to get the stats
+            int p1w = Integer.parseInt(scan.nextLine().split("= ")[1]); // player 1 wins
+            int p2w = Integer.parseInt(scan.nextLine().split("= ")[1]); // player 2 wins
+            int draws = Integer.parseInt(scan.nextLine().split("= ")[1]); / draws
             scan.close();
 
             IO.println("Current Stats"); //prints the stats to the terminal
@@ -36,26 +36,26 @@ public class ConnectFourServer {
 
             IO.println("Waiting for client...");
 
-            Socket socket = serverSocket.accept();
+            Socket socket = serverSocket.accept(); // accepts the connection to p2
 
             IO.println("Client Connected!");
 
             ObjectOutputStream out =
-                new ObjectOutputStream(socket.getOutputStream());
+                new ObjectOutputStream(socket.getOutputStream()); // objects used to write to the game
 
             ObjectInputStream in =
-                new ObjectInputStream(socket.getInputStream());
+                new ObjectInputStream(socket.getInputStream()); // object used to read stuf from users
 
             ConnectFour game = new ConnectFour();
 
             while (true) {
 
-                game.printBoard();
+                game.printBoard(); // pritns the board
                 IO.println();
 
                 int move;
 
-                // Server move
+                // forces p1 to make a valid move
                 while (true) {
 
                     move = Integer.parseInt(IO.readln("Player 1 (X) - Choose a column (1-7): "));
@@ -69,12 +69,12 @@ public class ConnectFourServer {
                     IO.println("Invalid Move");
                 }
 
-                out.writeObject(move);
+                out.writeObject(move); // sends the move to the game
                 out.flush();
 
-                String result = game.winCondition();
+                String result = game.winCondition(); 
 
-                if (!result.equals("")) {
+                if (!result.equals("")) { // gets whether the game ends or not and if it needs to increment the stats
 
                     game.printBoard();
                     IO.println(result);
@@ -127,7 +127,7 @@ public class ConnectFourServer {
             w2.println("P2 Wins = " + p2w);
             w2.println("Draws = " + draws);
 
-            w2.close();
+            w2.close(); // closes all of the objects needed to make the code work
             in.close();
             out.close();
             socket.close();
