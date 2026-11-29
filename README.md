@@ -12,7 +12,7 @@ A second computer runs the ConnectFourClient.java, which once entered the hosts 
 
 The ConnectFour.java file contains the game logic, where it creates the board and hosts the win/draw logic and   how the board is displayed.
 
-images/preview.png](docs/systemDiagram.pdf)
+docs/systemDiagram.pdf
 
 Before having this installed, be sure to have java and git installed. after cloning the repository, Player 1, or the host, needs to run the ConnectFourServer file. Player 2 then needs to run the ConnectFourClient file, then   type in the IP Address of the host. After doing so, the game will run with the host starting, running a normal   game of connect four.  
 
